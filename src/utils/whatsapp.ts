@@ -7,7 +7,6 @@ export type OrderDetails = {
   phone: string
   address: string
   area: string
-  pincode: string
   date: string
   slot: string
   instructions: string
@@ -17,28 +16,33 @@ export type OrderDetails = {
 export function createOrderMessage(items: CartLine[], details: OrderDetails, delivery: number, subtotal: number) {
   const lines = items.flatMap((line) => {
     const product = products.find((entry) => entry.id === line.productId)
-    return product ? [`• ${product.name} × ${line.quantity} — ${formatRupees(product.price)} each`] : []
+    return product ? [
+      `Product name: ${product.name}`,
+      `Quantity: ${line.quantity}`,
+      `Unit price: ${formatRupees(product.price)}`,
+      `Line total: ${formatRupees(product.price * line.quantity)}`,
+    ] : []
   })
   return [
-    `Hello ${store.businessName}, I’d like to place an ingredient kit order.`,
+    'SAMAYAL BOX – NEW ORDER',
     '',
-    `Name: ${details.name}`,
-    `Phone: ${details.phone}`,
-    `Delivery address: ${details.address}, ${details.area}, ${details.pincode}`,
+    `Customer name: ${details.name}`,
+    `Mobile number: ${details.phone}`,
+    `Delivery address: ${details.address}`,
+    `Area: ${details.area}`,
+    `Preferred delivery date: ${details.date}`,
+    `Preferred time slot: ${details.slot}`,
     '',
-    'Order:',
+    'ORDER DETAILS:',
     ...lines,
     '',
     `Subtotal: ${formatRupees(subtotal)}`,
-    `Delivery: ${delivery === 0 ? 'FREE' : formatRupees(delivery)}`,
-    `Total: ${formatRupees(subtotal + delivery)}`,
-    `First-order offer: ${store.firstOrderOfferCode} (if eligible; discount not included in this total)`,
-    `Preferred date: ${details.date}`,
-    `Preferred time: ${details.slot}`,
+    `Delivery charge: ${delivery === 0 ? 'FREE' : formatRupees(delivery)}`,
+    `Grand total: ${formatRupees(subtotal + delivery)}`,
     `Payment preference: ${details.payment}`,
     `Special instructions: ${details.instructions || 'None'}`,
     '',
-    'I understand this order is for ingredient kits that I will cook at home. Please acknowledge availability and confirm my order.',
+    'Please confirm availability and my order. Thank you!',
   ].join('\n')
 }
 

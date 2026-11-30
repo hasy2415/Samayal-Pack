@@ -1,22 +1,23 @@
-import { ArrowDown, ArrowRight, Check } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { formatRupees, store } from '../config/store'
+import { ArrowRight, ChefHat, PackageCheck, Scale } from 'lucide-react'
 
 export function HeroSection() {
   return <section className="hero">
-    <img className="hero-photo" src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=2000&q=88" alt="A festive bowl of biryani with fresh herbs" />
+    <img className="hero-photo" src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=2000&q=88" alt="A visual serving suggestion of biryani made at home" />
     <div className="hero-shade" />
     <div className="container hero-content">
       <div className="hero-copy">
-        <span className="hero-kicker"><span /> YOUR FAVOURITE FOOD. EVERYTHING IN ONE BOX.</span>
-        <h1>Your favourite home-cooked dishes. <em>Without the ingredient hunt.</em></h1>
-        <p>Measured ingredients, aromatic spices and simple recipes—delivered for you to cook fresh at home.</p>
-        <div className="hero-actions"><Link className="button button-orange" to="/shop">Shop cooking kits <ArrowRight size={17} /></Link><a className="button button-ghost" href={`https://wa.me/${store.whatsappNumber}?text=${encodeURIComponent(`Hello ${store.businessName}, I’d like help choosing a cooking kit.`)}`} target="_blank" rel="noreferrer">Order on WhatsApp</a></div>
-        <p className="hero-delivery-note">{formatRupees(store.deliveryCharge)} delivery · Free over {formatRupees(store.freeDeliveryThreshold)} · Serving Kovur and nearby areas</p>
-        <div className="hero-footnote"><span><Check size={14} /> Ingredient kits, not ready-made food</span><span><Check size={14} /> Made for home cooking</span></div>
+        <span className="hero-kicker"><span /> RAW BIRYANI INGREDIENT KITS</span>
+        <h1>Your Favourite Biryani. <em>Everything in One Box.</em></h1>
+        <p>Fresh raw ingredients, perfectly measured spices and easy cooking instructions. Everything you need to make delicious biryani at home.</p>
+        <div className="hero-actions"><a className="button button-orange" href="#featured">Explore Biryani Kits <ArrowRight size={17} /></a><a className="button button-ghost" href="#how-it-works">How It Works</a></div>
+        <div className="hero-highlights">
+          <span><Scale size={17} /> Fresh ingredients</span>
+          <span><PackageCheck size={17} /> Measured spices</span>
+          <span><ChefHat size={17} /> Easy cooking</span>
+        </div>
+        <p className="hero-trust">Not cooked biryani. A complete ingredient kit for your kitchen.</p>
       </div>
-      <div className="hero-stamp"><span>YOUR KITCHEN</span><strong>gets<br />a little<br /><i>lovelier</i></strong><span>ONE BOX AT A TIME</span></div>
+      <div className="hero-stamp"><span>3 KIT</span><strong>Complete<br /><i>Biryani</i><br />Kits</strong><span>COOK AT HOME</span></div>
     </div>
-    <a className="hero-scroll" href="#featured"><ArrowDown size={16} /> SCROLL TO EXPLORE</a>
   </section>
 }

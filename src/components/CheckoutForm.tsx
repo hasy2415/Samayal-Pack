@@ -12,7 +12,7 @@ export function CheckoutForm({ items, subtotal, delivery }: { items: CartLine[];
   const [blocked, setBlocked] = useState(false)
   const phoneRef = useRef<HTMLInputElement>(null)
   const [form, setForm] = useState<OrderDetails>({
-    name: '', phone: '', address: '', area: store.deliveryLocations[0], pincode: '', date: '', slot: store.deliverySlots[0], instructions: '', payment: 'UPI',
+    name: '', phone: '', address: '', area: store.deliveryLocations[0], date: '', slot: store.deliverySlots[0], instructions: '', payment: 'UPI',
   })
   const orderMessage = useMemo(() => createOrderMessage(items, form, delivery, subtotal), [items, form, delivery, subtotal])
   const orderUrl = useMemo(() => whatsappUrl(orderMessage), [orderMessage])
@@ -39,7 +39,6 @@ export function CheckoutForm({ items, subtotal, delivery }: { items: CartLine[];
       <label className="field full"><span>Mobile number <b>*</b></span><input ref={phoneRef} type="tel" autoComplete="tel" required value={form.phone} onChange={(e) => update('phone', e.target.value)} placeholder="+91 98765 43210" /><small>We’ll send your order details to this number on WhatsApp.</small></label>
       <label className="field full"><span>Full address <b>*</b></span><textarea autoComplete="street-address" rows={3} required maxLength={250} value={form.address} onChange={(e) => update('address', e.target.value)} placeholder="Door / flat number, street, landmark" /></label>
       <label className="field"><span>Area <b>*</b></span><select required value={form.area} onChange={(e) => update('area', e.target.value)}>{store.deliveryLocations.map((area) => <option key={area}>{area}</option>)}<option value="Nearby area (confirm availability)">Nearby area (confirm availability)</option></select></label>
-      <label className="field"><span>Pincode <b>*</b></span><input inputMode="numeric" pattern="[0-9]{6}" autoComplete="postal-code" required maxLength={6} value={form.pincode} onChange={(e) => update('pincode', e.target.value.replace(/\D/g, '').slice(0, 6))} placeholder="6-digit pincode" /></label>
     </div></section>
     <section className="form-section"><div className="form-heading"><span>02</span><div><h2>When should it arrive?</h2><p>We’ll confirm your requested slot on WhatsApp.</p></div></div><div className="form-grid">
       <label className="field"><span>Preferred delivery date <b>*</b></span><input type="date" min={localToday} required value={form.date} onChange={(e) => update('date', e.target.value)} /></label>

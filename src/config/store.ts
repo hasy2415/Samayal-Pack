@@ -6,7 +6,7 @@ export const store = {
   address: 'Kovur, Chennai, Tamil Nadu, India',
   deliveryCharge: 40,
   freeDeliveryThreshold: 799,
-  deliveryLocations: ['Kovur', 'Gerugambakkam', 'Mangadu', 'Kundrathur', 'Porur'],
+  deliveryLocations: ['Nesapakkam', 'K.K. Nagar', 'Kovur', 'Gerugambakkam', 'Mangadu', 'Kundrathur', 'Porur'],
   deliverySlots: ['10:00 AM – 1:00 PM', '1:00 PM – 4:00 PM', '5:00 PM – 8:00 PM'],
   instagramUrl: 'https://www.instagram.com/',
   firstOrderOffer: 'Get ₹50 off your first order above ₹499',
